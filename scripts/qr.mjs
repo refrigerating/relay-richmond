@@ -25,7 +25,7 @@ for (let y = 0; y < size; y++) for (let x = 0; x < size; x++)
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${qrPx} ${qrPx + capH}" width="${qrPx}" height="${qrPx + capH}">
 <rect width="100%" height="100%" fill="${PAPER}"/>
 <g fill="${INK}" shape-rendering="crispEdges">${rects}</g>
-<text x="50%" y="${qrPx + capH * 0.42}" text-anchor="middle" font-family="Bricolage Grotesque, Arial Black, Arial, sans-serif" font-weight="800" font-size="${cell * 6}" fill="${INK}">RELAY · scan to try</text>
+<text x="50%" y="${qrPx + capH * 0.42}" text-anchor="middle" font-family="Bricolage Grotesque, Arial Black, Arial, sans-serif" font-weight="800" font-size="${cell * 4}" textLength="${qrPx - quiet * cell * 2}" lengthAdjust="spacingAndGlyphs" fill="${INK}">RELAY · scan to try</text>
 </svg>`
 writeFileSync(path.join(out, 'relay-qr.svg'), svg)
 

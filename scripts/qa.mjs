@@ -11,7 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const shotsDir = path.join(root, 'screenshots')
 mkdirSync(shotsDir, { recursive: true })
 const SHOTS = !process.argv.includes('--no-shots')
-const BASE = 'http://localhost:4173/'
+const BASE = process.env.QA_BASE ?? 'http://localhost:4173/' // QA_BASE=<live url> to test production
 const server = await serve(4173)
 const browser = await chromium.launch()
 const problems = []

@@ -3,7 +3,7 @@
 **No wrong door. No cold handoff.** A mobile-first demo built by Team Hamilton for Appertain 2026.
 Judges scan the QR on our slide and tap through in about 60 seconds.
 
-Live: https://jasperthegreatest.github.io/relay-richmond/
+Live: https://refrigerating.github.io/relay-richmond/ (QR: `?src=qr`)
 
 > Demo with sample data. All people and programs are fictional; real Richmond venues appear as locations only.
 > No backend, no login, no tracking. Nothing anyone types is stored or sent (only the language choice is kept in `localStorage`).
