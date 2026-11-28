@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Tokens shared with the deck (deck/theme.css) */
+@theme {
+  --color-paper: #F7F5F0;
+  --color-ink: #0E1B2C;
+  --color-ink-2: #4B5565;
+  --color-line: #D9D5CC;
+  --color-sand: #EDE6D8;
+  --color-relay: #1F7A6E;
+  --color-relay-ink: #165D54;
+  --color-relay-soft: #E3F0ED;
+  --color-gap: #FF5A36;
+  --color-gap-ink: #B8341A;
+  --color-gap-soft: #FFE6DF;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Gurmukhi", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@layer base {
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; letter-spacing: -0.01em; }
+/* Display font has no CJK/Gurmukhi glyphs: fall back to system fonts for those scripts */
+:lang(zh-Hans) h1, :lang(zh-Hans) h2, :lang(zh-Hans) h3,
+:lang(zh-Hant) h1, :lang(zh-Hant) h2, :lang(zh-Hant) h3,
+:lang(pa) h1, :lang(pa) h2, :lang(pa) h3 { font-family: var(--font-sans); font-weight: 700; letter-spacing: 0; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--color-relay); outline-offset: 2px; }
+.tnum { font-variant-numeric: tabular-nums; }
+}
+
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+@keyframes sheet { from { transform: translateY(100%) } to { transform: none } }
+.anim-fade { animation: fade 180ms cubic-bezier(.22,1,.36,1) both; }
+.anim-screen { animation: rise 200ms cubic-bezier(.22,1,.36,1) both; }
+.anim-sheet { animation: sheet 200ms cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade, .anim-screen, .anim-sheet { animation: none; }
+  * { transition: none !important; }
+}
